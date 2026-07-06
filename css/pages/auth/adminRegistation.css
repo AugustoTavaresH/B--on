@@ -1,0 +1,175 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #000;
+  --card: rgba(10,10,10,0.82);
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(255,255,255,0.16);
+  --text: #f0f0f0;
+  --muted: #555;
+  --muted2: #888;
+  --input-bg: rgba(255,255,255,0.03);
+  --error: #ff6b6b;
+}
+
+html, body {
+  width: 100%; min-height: 100%;
+  background: #000;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+body { padding: 40px 16px; }
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ── Card ─────────────────────────────────── */
+.card {
+  position: relative;
+  z-index: 10;
+  width: min(620px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 44px 56px 38px;
+  backdrop-filter: blur(28px);
+  animation: rise .65s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes rise {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── Logo ─────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+.logo svg { width:26px; height:26px; }
+.logo-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .95rem;
+  letter-spacing: .2em;
+  color: #fff;
+}
+
+/* ── Headings ─────────────────────────────── */
+h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: -.01em;
+  margin-bottom: 5px;
+}
+.sub {
+  text-align: center;
+  font-size: .76rem;
+  color: var(--muted);
+  letter-spacing: .05em;
+  margin-bottom: 28px;
+}
+
+/* ── Sections ─────────────────────────────── */
+.section-label {
+  font-size: .68rem;
+  color: var(--muted2);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: 20px 0 10px;
+}
+.section-label:first-of-type { margin-top: 0; }
+
+/* ── Inputs ───────────────────────────────── */
+.field { margin-bottom: 10px; }
+.field label {
+  display: block;
+  font-size: .72rem;
+  color: var(--muted2);
+  margin-bottom: 6px;
+  letter-spacing: .02em;
+}
+.field input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: .86rem;
+  outline: none;
+  transition: border-color .2s, background .2s;
+}
+.field input::placeholder { color: var(--muted); }
+.field input:focus {
+  border-color: rgba(255,255,255,0.26);
+  background: rgba(255,255,255,0.05);
+}
+.field .hint {
+  font-size: .68rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.field .error-msg {
+  font-size: .68rem;
+  color: var(--error);
+  margin-top: 5px;
+  min-height: 0;
+  display: none;
+}
+.field.has-error input {
+  border-color: var(--error);
+  background: rgba(255,107,107,0.06);
+}
+.field.has-error .error-msg {
+  display: block;
+}
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ── Create btn ───────────────────────────── */
+.btn-create {
+  width: 100%;
+  background: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 12px;
+  color: #000;
+  font-family: 'Inter', sans-serif;
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  cursor: pointer;
+  margin-top: 22px;
+  transition: background .2s, transform .12s;
+}
+.btn-create:hover  { background: #e6e6e6; }
+.btn-create:active { transform: scale(.99); }
+
+/* ── Footer ───────────────────────────────── */
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: .76rem;
+  color: var(--muted);
+}
+.footer a {
+  color: var(--muted2);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer a:hover { color: #fff; }
